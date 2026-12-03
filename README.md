@@ -1,8 +1,8 @@
-# TripMate AI ✈️
+# Travel Planner AI ✈️
 
 **Turn a travel idea into a structured trip plan with flights, hotel suggestions, and a day-by-day itinerary.**
 
-TripMate AI is a full-stack travel planning application built with FastAPI, LangGraph, and Groq. It combines flight status data from AviationStack with hotel research from Tavily, then uses a language model to assemble a practical travel plan. PostgreSQL stores workflow checkpoints, while a browser interface lets users generate, copy, and export their plans as PDFs.
+Travel Planner AI is a full-stack travel planning application built with FastAPI, LangGraph, and Groq. It combines flight status data from AviationStack with hotel research from Tavily, then uses a language model to assemble a practical travel plan. PostgreSQL stores workflow checkpoints, while a browser interface lets users generate, copy, and export their plans as PDFs.
 
 > Example request: “Plan a 7-day trip from Delhi to Tokyo with hotels, sightseeing, and an estimated budget of ₹2 lakh.”
 
@@ -136,8 +136,8 @@ A successful response includes `success`, `thread_id`, `answer`, `flight_results
 The included Dockerfile runs Uvicorn on container port `8000`. Before building, add `.env`, `.env.*`, and `.git` to `.dockerignore` so local credentials and Git history stay outside the image. Pass credentials at runtime:
 
 ```bash
-docker build -t tripmate-ai .
-docker run --rm --env-file .env -p 8080:8000 tripmate-ai
+docker build -t travel-planner-ai .
+docker run --rm --env-file .env -p 8080:8000 travel-planner-ai
 ```
 
 Open **http://localhost:8080**. The PostgreSQL host in `DATABASE_URL` must be reachable from inside the container. The Docker launch command uses its own fixed port and does not use the `PORT` setting from `python app.py`.
